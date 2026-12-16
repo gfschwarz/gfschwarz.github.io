@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guillermo Schwarz | Cybersecurity & Information Assurance Professional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    /* =========================================================
+       CSS VARIABLES & GLOBAL RESETS
+       ========================================================= */
+    :root {
+      --bg-main: #0a0f1d;
+      --bg-surface: #111827;
+      --bg-surface-elevated: #1f293d;
+      --border-subtle: #2d3748;
+      --border-accent: rgba(14, 165, 233, 0.35);
+      
+      --accent-primary: #0ea5e9;       /* Deep Sky Cyan */
+      --accent-primary-hover: #38bdf8;
+      --accent-emerald: #10b981;       /* Operational Green */
+      --accent-amber: #f59e0b;
+      
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-light: #cbd5e1;
+      
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+      --shadow-glow: 0 0 25px rgba(14, 165, 233, 0.15);
+      
+      --transition-standard: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* =========================================================
+       LAYOUT CONTAINERS & UTILITIES
+       ========================================================= */
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-title-wrap {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-primary);
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid var(--border-accent);
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-heading {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* =========================================================
+       NAVIGATION BAR
+       ========================================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 15, 29, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 1rem 0;
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-badge {
+      background: var(--accent-primary);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-light);
+      transition: var(--transition-standard);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-primary);
+    }
+
+    .btn-nav {
+      background: var(--accent-primary);
+      color: #0a0f1d !important;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      transition: var(--transition-standard);
+    }
+
+    .btn-nav:hover {
+      background: var(--accent-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================
+       HERO SECTION
+       ========================================================= */
+    .hero {
+      position: relative;
+      padding: 5.5rem 0 4rem;
+      background: radial-gradient(circle at 50% 20%, rgba(14, 165, 233, 0.08) 0%, transparent 60%);
+    }
+
+    .hero-content {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-tags {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--accent-emerald);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent-emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent-emerald);
+    }
+
+    .clearance-pill {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--accent-amber);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+    }
+
+    .hero-name {
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+      background: linear-gradient(135deg, #ffffff 40%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-title {
+      font-size: 1.35rem;
+      color: var(--accent-primary);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      max-width: 750px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #0a0f1d;
+      font-weight: 700;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      transition: var(--transition-standard);
+      box-shadow: 0 4px 15px rgba(14, 165, 233, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      font-weight: 600;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      transition: var(--transition-standard);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-muted);
+      background: #28354f;
+      transform: translateY(-2px);
+    }
+
+    /* Key Metrics Banner */
+    .metrics-bar {
+      margin-top: 4.5rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.75rem 1rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .metric-item {
+      text-align: center;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .metric-item:last-child {
+      border-right: none;
+    }
+
+    .metric-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* =========================================================
+       DOMAINS / CORE QUALIFICATIONS
+       ========================================================= */
+    .section-domains {
+      padding: 6rem 0;
+    }
+
+    .domains-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .domain-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: var(--transition-standard);
+      position: relative;
+    }
+
+    .domain-card:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .domain-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: rgba(14, 165, 233, 0.12);
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-bottom: 1.25rem;
+      font-family: var(--font-mono);
+    }
+
+    .domain-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+    }
+
+    .domain-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+
+    .domain-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .domain-pills span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: var(--bg-surface-elevated);
+      color: var(--text-light);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    /* =========================================================
+       EXPERIENCE SECTION
+       ========================================================= */
+    .section-experience {
+      padding: 6rem 0;
+      background: #0d1322;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 1.5rem;
+      width: 2px;
+      background: var(--border-subtle);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3.5rem;
+      padding-left: 4.5rem;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-marker {
+      position: absolute;
+      left: calc(1.5rem - 7px);
+      top: 0.35rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-main);
+      border: 3px solid var(--accent-primary);
+    }
+
+    .timeline-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 2.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .role-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .role-company {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+    }
+
+    .role-meta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--bg-surface-elevated);
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+    }
+
+    .role-bullets {
+      list-style-type: none;
+      margin-top: 1.25rem;
+    }
+
+    .role-bullets li {
+      position: relative;
+      padding-left: 1.4rem;
+      font-size: 0.95rem;
+      color: var(--text-light);
+      margin-bottom: 0.8rem;
+      line-height: 1.55;
+    }
+
+    .role-bullets li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--accent-primary);
+      font-weight: bold;
+    }
+
+    /* =========================================================
+       EDUCATION & CERTIFICATIONS (2-COLUMN GRID)
+       ========================================================= */
+    .section-credentials {
+      padding: 6rem 0;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .credential-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 2.25rem;
+    }
+
+    .credential-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.75rem;
+    }
+
+    .cert-item, .edu-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cert-item:last-child, .edu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .badge-icon {
+      background: rgba(14, 165, 233, 0.15);
+      color: var(--accent-primary);
+      padding: 0.5rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+    }
+
+    .cert-title, .edu-degree {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cert-issuer, .edu-school {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .cert-date, .edu-date {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-primary);
+      margin-top: 0.15rem;
+    }
+
+    /* =========================================================
+       SKILLS & TOOLING MATRIX
+       ========================================================= */
+    .section-skills {
+      padding: 6rem 0;
+      background: #0d1322;
+    }
+
+    .skill-categories {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    .skill-category-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+
+    .skill-category-title {
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-primary);
+      margin-bottom: 1rem;
+    }
+
+    .chip-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-chip {
+      background: var(--bg-surface-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-light);
+      font-size: 0.85rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      transition: var(--transition-standard);
+    }
+
+    .skill-chip:hover {
+      border-color: var(--accent-primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================
+       CONTACT & FOOTER
+       ========================================================= */
+    .section-contact {
+      padding: 6rem 0 3rem;
+      text-align: center;
+      background: radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.1) 0%, transparent 60%);
+    }
+
+    .contact-box {
+      max-width: 650px;
+      margin: 0 auto 4rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-box h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .contact-box p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .contact-info-list {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .contact-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .contact-val {
+      font-weight: 600;
+      color: var(--accent-primary);
+      font-size: 1.05rem;
+    }
+
+    .contact-val:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 2rem 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* =========================================================
+       RESPONSIVE DESIGN (TABLETS & MOBILE PHONES)
+       ========================================================= */
+    @media (max-width: 900px) {
+      .domains-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-2col {
+        grid-template-columns: 1fr;
+      }
+      .skill-categories {
+        grid-template-columns: 1fr;
+      }
+      .metrics-bar {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 1.5rem;
+      }
+      .metric-item:nth-child(2) {
+        border-right: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-name {
+        font-size: 2.5rem;
+      }
+      .metrics-bar {
+        grid-template-columns: 1fr;
+      }
+      .metric-item {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+        padding-bottom: 1rem;
+      }
+      .metric-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .nav-links {
+        display: none; /* Keeps mobile view ultra clean */
+      }
+      .footer-flex {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-flex">
+      <div class="logo">
+        <span>Guillermo Schwarz</span>
+        <span class="logo-badge">CISSP</span>
+      </div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#competencies">Expertise</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#credentials">Education & Certs</a></li>
+          <li><a href="#skills">Tooling</a></li>
+          <li><a href="#contact" class="btn-nav">Get In Touch</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="about">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-tags">
+          <div class="status-pill">
+            <div class="pulse-dot"></div>
+            <span>CISSP Certified</span>
+          </div>
+          <div class="clearance-pill">
+            <span>DoD Security Clearance</span>
+          </div>
+        </div>
+
+        <h1 class="hero-name">Guillermo Schwarz</h1>
+        <p class="hero-title">Network Security Engineer & Information Assurance Specialist</p>
+        
+        <p class="hero-desc">
+          Cybersecurity and information assurance professional with 10+ years of dedicated experience securing federal and Department of Defense environments. Expert in NIST SP 800-53, RMF processes, FISMA compliance, and enterprise network defense.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#experience" class="btn-primary">View Career Achievements</a>
+          <a href="#contact" class="btn-secondary">Contact Information</a>
+        </div>
+      </div>
+
+      <!-- Key Impact Numbers -->
+      <div class="metrics-bar">
+        <div class="metric-item">
+          <div class="metric-number">10+</div>
+          <div class="metric-label">Years DoD & Federal Exp.</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number">CISSP</div>
+          <div class="metric-label">ISC2 Certified Since 2014</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number">M.S.</div>
+          <div class="metric-label">Cybersecurity (UMGC)</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number">Active</div>
+          <div class="metric-label">DoD Security Clearance</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Expertise / Domains -->
+  <section class="section-domains" id="competencies">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-badge">Core Disciplines</span>
+        <h2 class="section-heading">Areas of Specialization</h2>
+        <p class="section-subtitle">Delivering robust security postures across complex defense architectures through proven frameworks.</p>
+      </div>
+
+      <div class="domains-grid">
+        <!-- Card 1 -->
+        <div class="domain-card">
+          <div class="domain-icon">01</div>
+          <h3>Risk, Governance & FISMA Compliance</h3>
+          <p>
+            Conducting security control assessments against NIST SP 800-53 and applying RMF and DIACAP across in-development and fielded government systems.
+          </p>
+          <div class="domain-pills">
+            <span>RMF / DIACAP</span>
+            <span>NIST 800-53</span>
+            <span>POA&M</span>
+            <span>FIPS 199/200</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="domain-card">
+          <div class="domain-icon">02</div>
+          <h3>Vulnerability & Security Operations</h3>
+          <p>
+            Assessing vulnerability postures using DoD standard toolchains, managing remediation workflows, and optimizing security controls to defend critical assets.
+          </p>
+          <div class="domain-pills">
+            <span>ACAS / Nessus</span>
+            <span>HBSS / McAfee</span>
+            <span>Splunk</span>
+            <span>STIGs</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="domain-card">
+          <div class="domain-icon">03</div>
+          <h3>Security Engineering & Infrastructure</h3>
+          <p>
+            Validating security architecture specifications, developing Security Engineering Change documentation, and configuring enterprise network hardware.
+          </p>
+          <div class="domain-pills">
+            <span>Palo Alto</span>
+            <span>Cisco</span>
+            <span>Juniper</span>
+            <span>System Engineering</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Career Experience Timeline -->
+  <section class="section-experience" id="experience">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-badge">Track Record</span>
+        <h2 class="section-heading">Professional Experience</h2>
+        <p class="section-subtitle">Demonstrated history of driving technical and compliance integrity in high-stakes mission environments.</p>
+      </div>
+
+      <div class="timeline">
+        <!-- Job 1 -->
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-card">
+            <div class="role-header">
+              <div>
+                <h3 class="role-title">Network Security Engineer IV</h3>
+                <div class="role-company">Peraton, Inc.</div>
+              </div>
+              <span class="role-meta">11/2018 – Present</span>
+            </div>
+            <ul class="role-bullets">
+              <li>Lead annual security reviews, annual security testing, contingency plan assessments, and quarterly POA&M updates in strict compliance with FISMA requirements.</li>
+              <li>Oversee end-to-end installation, optimization, configuration, and troubleshooting of network and security hardware/software across government infrastructures.</li>
+              <li>Drive Certification and Accreditation (C&A) for in-development and operational systems adhering to DoD RMF and DIACAP lifecycle guidance.</li>
+              <li>Author, review, and evaluate Security Engineering Change (SEC), Systems Engineering Task (SET), and Security Engineering Design (SED) documents for government sponsors.</li>
+              <li>Perform vulnerability assessments and risk analysis using DoD-mandated scanners including ACAS, Nessus, and HBSS.</li>
+              <li>Evaluate systems against NIST SP 800-53 security controls to ensure airtight compliance and continuous monitoring.</li>
+              <li>Evaluate, select, and deploy security tools to minimize insider threat risk, prevent malicious code execution, and eliminate unauthorized software.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Job 2 -->
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-card">
+            <div class="role-header">
+              <div>
+                <h3 class="role-title">Service Assurance & Cybersecurity Support Specialist</h3>
+                <div class="role-company">Federal & DoD Environments (incl. Booz Allen Hamilton)</div>
+              </div>
+              <span class="role-meta">Prior Experience</span>
+            </div>
+            <ul class="role-bullets">
+              <li>Contributed directly to enterprise service assurance frameworks supporting Defense Information Systems Agency (DISA) mandates.</li>
+              <li>Participated in active Network Operations Center (NOC) incident management, mitigating outage exposure and coordinating rapid mission recovery.</li>
+              <li>Prepared executive-level status dashboards, operational metrics, and milestone briefings for government leads and subject matter experts.</li>
+              <li>Liaised across cross-functional program offices, vendors, and Tier I/II engineers to sustain service levels and system availability.</li>
+              <li>Built internal knowledge management repositories, authored SOPs, and mentored technical personnel to improve team operational tempo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Credentials & Education -->
+  <section class="section-credentials" id="credentials">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-badge">Qualifications</span>
+        <h2 class="section-heading">Education & Certifications</h2>
+      </div>
+
+      <div class="grid-2col">
+        <!-- Education Column -->
+        <div class="credential-card">
+          <h3>Academic Degrees</h3>
+          
+          <div class="edu-item">
+            <div class="badge-icon">🎓</div>
+            <div>
+              <div class="edu-degree">Master of Science, Cybersecurity</div>
+              <div class="edu-school">University of Maryland Global Campus</div>
+              <div class="edu-date">Conferred: 12/2017</div>
+            </div>
+          </div>
+
+          <div class="edu-item">
+            <div class="badge-icon">🎓</div>
+            <div>
+              <div class="edu-degree">Bachelor of Science, Cybersecurity</div>
+              <div class="edu-school">University of Maryland Global Campus</div>
+              <div class="edu-date">Conferred: 08/2015</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications Column -->
+        <div class="credential-card">
+          <h3>Industry Certifications</h3>
+
+          <div class="cert-item">
+            <div class="badge-icon">🛡️</div>
+            <div>
+              <div class="cert-title">Certified Information Systems Security Professional (CISSP)</div>
+              <div class="cert-issuer">ISC2</div>
+              <div class="cert-date">Certified: 2014</div>
+            </div>
+          </div>
+
+          <div class="cert-item">
+            <div class="badge-icon">⚙️</div>
+            <div>
+              <div class="cert-title">ITIL v3 Certification</div>
+              <div class="cert-issuer">AXELOS Global Best Practice</div>
+              <div class="cert-date">Certified: 2015</div>
+            </div>
+          </div>
+
+          <div class="cert-item">
+            <div class="badge-icon">🌐</div>
+            <div>
+              <div class="cert-title">CompTIA Network+</div>
+              <div class="cert-issuer">CompTIA</div>
+              <div class="cert-date">Certified: 2010</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Tooling & Skills -->
+  <section class="section-skills" id="skills">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-badge">Skill Matrix</span>
+        <h2 class="section-heading">Technical Skills & Toolset</h2>
+        <p class="section-subtitle">A breakdown of standards, platforms, and operational toolsets utilized throughout my career.</p>
+      </div>
+
+      <div class="skill-categories">
+        <div class="skill-category-box">
+          <div class="skill-category-title">Frameworks, Compliance & Auditing</div>
+          <div class="chip-container">
+            <span class="skill-chip">NIST SP 800-53</span>
+            <span class="skill-chip">NIST 800 Series</span>
+            <span class="skill-chip">FISMA Compliance</span>
+            <span class="skill-chip">RMF Framework</span>
+            <span class="skill-chip">DIACAP</span>
+            <span class="skill-chip">FIPS 199/200</span>
+            <span class="skill-chip">STIGs Implementation</span>
+            <span class="skill-chip">POA&M Management</span>
+            <span class="skill-chip">Continuous Monitoring</span>
+            <span class="skill-chip">C&A Documentation</span>
+          </div>
+        </div>
+
+        <div class="skill-category-box">
+          <div class="skill-category-title">Security Tools & Monitoring</div>
+          <div class="chip-container">
+            <span class="skill-chip">ACAS</span>
+            <span class="skill-chip">Tenable Nessus</span>
+            <span class="skill-chip">HBSS</span>
+            <span class="skill-chip">Splunk</span>
+            <span class="skill-chip">SolarWinds</span>
+            <span class="skill-chip">McAfee Endpoint</span>
+          </div>
+        </div>
+
+        <div class="skill-category-box">
+          <div class="skill-category-title">Network & Systems Engineering</div>
+          <div class="chip-container">
+            <span class="skill-chip">Palo Alto Firewalls</span>
+            <span class="skill-chip">Juniper Firewalls</span>
+            <span class="skill-chip">Cisco Routers & Switches</span>
+            <span class="skill-chip">Security Architecture</span>
+            <span class="skill-chip">Systems Engineering Tasks (SET)</span>
+            <span class="skill-chip">Engineering Change (SEC)</span>
+          </div>
+        </div>
+
+        <div class="skill-category-box">
+          <div class="skill-category-title">Collaboration & Enterprise Platforms</div>
+          <div class="chip-container">
+            <span class="skill-chip">Microsoft 365</span>
+            <span class="skill-chip">SharePoint</span>
+            <span class="skill-chip">Jira</span>
+            <span class="skill-chip">Executive Briefings</span>
+            <span class="skill-chip">Knowledge Management</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section-contact" id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <h2>Let's Connect</h2>
+        <p>Interested in discussing cybersecurity opportunities, risk mitigation, or contract support? Reach out directly via phone or email.</p>
+
+        <div class="contact-info-list">
+          <div class="contact-item">
+            <span class="contact-label">Location</span>
+            <span class="contact-val">Springfield, VA</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Email</span>
+            <a href="mailto:gfschwarz@outlook.com" class="contact-val">gfschwarz@outlook.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Phone</span>
+            <a href="tel:7033712192" class="contact-val">(703) 371-2192</a>
+          </div>
+        </div>
+
+        <a href="mailto:gfschwarz@outlook.com" class="btn-primary">Send Email</a>
+      </div>
+
+      <div class="footer-flex">
+        <div>© Guillermo Schwarz. All Rights Reserved.</div>
+        <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-primary);">
+          DoD Cleared | CISSP Certified
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
